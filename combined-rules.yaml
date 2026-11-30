@@ -104,4 +104,5 @@ rules:
   - DOMAIN-SUFFIX,openrouter.ai,PROXY
   - DOMAIN-SUFFIX,ipinfo.io,PROXY
   - DOMAIN-SUFFIX,ipwho.is,PROXY
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
   - GEOIP,CN,DIRECT

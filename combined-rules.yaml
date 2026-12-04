@@ -1,11 +1,16 @@
 # 整合版规则 (WMSXWD / Clash 通用) - 一个文件顶原来所有分散规则
 # 用法: 在客户端的远程规则 URL 里只留这一个, 不再手工零散添加单条规则, 避免重复与遗漏。
-# 顺序已在文件里排好, 不用再拖动排序: 直连域名/IP 在前, 代理域名在中, 最后 GEOIP,CN,DIRECT 兜底国内 IP 的 UDP 流量 (绝区零战斗流量就靠这条)。
-# 2026-12-04 更新: 合并旧版 wmsxwd 手填规则 (bilibili / wisdomsparkz.top / douyiner.cn / VPS-hermes 直连)、微信图片 CDN (qpic.cn / qlogo.cn / wechat.com / servicewechat.com)、Tailscale (ts.net / 100.64.0.0/10) 与 Clash Verge Merge.yaml 里的 Steam 下载直连规则。
-# 直连: 绝区零国服 (mihoyo.com / mhyurl.cn / hoyoverse.com 整段)、腾讯与微信图片 CDN、B站、自用域名、Tailscale/VPS、Steam 下载。
-# 代理: Google / OpenAI / X / Grok / Cursor / GitHub / OpenRouter / IP 查询 / douyiner.cn。
+# 顺序已在文件里排好, 不用再拖动排序: 直连域名在前, 少量代理例外在中, 底部 IP-CIDR 与 GEOIP,CN,DIRECT 兜底国内直连与绝区零战斗流量。
+# 2026-12-05 更新 (最终路由方案 A + 例外):
+#   - 删除 89 条境外 PROXY 规则 (Google / YouTube / OpenAI / X / Grok / Cursor / GitHub / OpenRouter / IP 查询 / humb.apple.com 等),
+#     使境外流量默认落入 wmsxwd 内置分流组与 MATCH 兜底 -> CUSTOM-EXIT (VPS 固定 IP 170.106.72.96)。
+#   - 保留 47 条原有 DIRECT 规则 (米哈游/绝区零、腾讯/微信图片 CDN、B站、自用域名、Tailscale/VPS、Steam 下载)。
+#   - 新增微软下载类 DIRECT 6 条 (Windows Update / Delivery Optimization / Office CDN, 不含账号/Outlook/OneDrive)。
+#   - 新增 Epic 游戏下载 CDN DIRECT 7 条 (不含 epicgames.com 商店, 商店仍走游戏平台组 -> VPS)。
+#   - PROXY 段仅留 4 条: Steam 商店/社区/静态资源 (排在 cm.steampowered.com 与 fastly.steamstatic.com 直连之后) + douyiner.cn。
 # 注意: 不要把 hoyolab.com 整段加进来; 全局模式下所有规则都不生效, 必须用智能模式/规则模式。
 rules:
+  # --- 国内与自用直连 ---
   - DOMAIN-SUFFIX,mihoyo.com,DIRECT
   - DOMAIN-SUFFIX,mhyurl.cn,DIRECT
   - DOMAIN,fastcdn.hoyoverse.com,DIRECT
@@ -20,6 +25,7 @@ rules:
   - DOMAIN-SUFFIX,bilibili.com,DIRECT
   - DOMAIN-SUFFIX,wisdomsparkz.top,DIRECT
   - DOMAIN-SUFFIX,ts.net,DIRECT
+  # --- Steam 下载直连 (排在 Steam PROXY 规则之前) ---
   - DOMAIN-SUFFIX,steamcontent.com,DIRECT
   - DOMAIN-SUFFIX,steambroadcast.akamaized.net,DIRECT
   - DOMAIN-SUFFIX,steamloopback.host,DIRECT
@@ -27,96 +33,27 @@ rules:
   - DOMAIN,steamcdn-a.akamaihd.net,DIRECT
   - DOMAIN-SUFFIX,cm.steampowered.com,DIRECT
   - DOMAIN-SUFFIX,steamserver.net,DIRECT
-  - DOMAIN-SUFFIX,google.com,PROXY
-  - DOMAIN-SUFFIX,googleapis.com,PROXY
-  - DOMAIN-SUFFIX,googleusercontent.com,PROXY
-  - DOMAIN-SUFFIX,gstatic.com,PROXY
-  - DOMAIN-SUFFIX,ggpht.com,PROXY
-  - DOMAIN-SUFFIX,android.com,PROXY
-  - DOMAIN-SUFFIX,gvt1.com,PROXY
-  - DOMAIN-SUFFIX,gvt2.com,PROXY
-  - DOMAIN-SUFFIX,gvt3.com,PROXY
-  - DOMAIN-SUFFIX,google-analytics.com,PROXY
-  - DOMAIN-SUFFIX,1e100.net,PROXY
-  - DOMAIN-SUFFIX,googlezip.net,PROXY
-  - DOMAIN-SUFFIX,googlevideo.com,PROXY
-  - DOMAIN-SUFFIX,googleadservices.com,PROXY
-  - DOMAIN-SUFFIX,googlemail.com,PROXY
-  - DOMAIN-SUFFIX,gmail.com,PROXY
-  - DOMAIN-SUFFIX,appspot.com,PROXY
-  - DOMAIN-SUFFIX,firebaseio.com,PROXY
-  - DOMAIN-SUFFIX,youtube.com,PROXY
-  - DOMAIN-SUFFIX,youtu.be,PROXY
-  - DOMAIN-SUFFIX,youtube-nocookie.com,PROXY
-  - DOMAIN-SUFFIX,ytimg.com,PROXY
-  - DOMAIN-SUFFIX,youtubeeducation.com,PROXY
-  - DOMAIN-SUFFIX,googledrive.com,PROXY
-  - DOMAIN-SUFFIX,googlegroups.com,PROXY
-  - DOMAIN-SUFFIX,g.co,PROXY
-  - DOMAIN-SUFFIX,goo.gl,PROXY
-  - DOMAIN-SUFFIX,blog.google,PROXY
-  - DOMAIN-SUFFIX,withgoogle.com,PROXY
-  - DOMAIN-SUFFIX,firebaseapp.com,PROXY
-  - DOMAIN-SUFFIX,firebasestorage.app,PROXY
-  - DOMAIN-SUFFIX,web.app,PROXY
-  - DOMAIN-SUFFIX,googlesyndication.com,PROXY
-  - DOMAIN-SUFFIX,googletagmanager.com,PROXY
-  - DOMAIN-SUFFIX,googletagservices.com,PROXY
-  - DOMAIN-SUFFIX,doubleclick.net,PROXY
-  - DOMAIN-SUFFIX,recaptcha.net,PROXY
-  - DOMAIN-SUFFIX,google.com.hk,PROXY
-  - DOMAIN-SUFFIX,google.com.tw,PROXY
-  - DOMAIN-SUFFIX,google.com.sg,PROXY
-  - DOMAIN-SUFFIX,google.co.jp,PROXY
-  - DOMAIN-SUFFIX,google.co.uk,PROXY
-  - DOMAIN-SUFFIX,google.co.in,PROXY
-  - DOMAIN-SUFFIX,google.com.au,PROXY
-  - DOMAIN-SUFFIX,google.co.kr,PROXY
-  - DOMAIN-SUFFIX,google.de,PROXY
-  - DOMAIN-SUFFIX,google.fr,PROXY
-  - DOMAIN-SUFFIX,google.ca,PROXY
-  - DOMAIN-SUFFIX,google.com.br,PROXY
-  - DOMAIN-SUFFIX,openai.com,PROXY
-  - DOMAIN-SUFFIX,chatgpt.com,PROXY
-  - DOMAIN-SUFFIX,oaistatic.com,PROXY
-  - DOMAIN-SUFFIX,oaiusercontent.com,PROXY
-  - DOMAIN-SUFFIX,oaistatsig.com,PROXY
-  - DOMAIN-SUFFIX,openaimerge.com,PROXY
-  - DOMAIN-SUFFIX,ct.sendgrid.net,PROXY
-  - DOMAIN-SUFFIX,intercom.io,PROXY
-  - DOMAIN-SUFFIX,intercomcdn.com,PROXY
-  - DOMAIN-SUFFIX,workos.com,PROXY
-  - DOMAIN-SUFFIX,workoscdn.com,PROXY
-  - DOMAIN-SUFFIX,workos.imgix.net,PROXY
-  - DOMAIN-SUFFIX,challenges.cloudflare.com,PROXY
-  - DOMAIN-SUFFIX,js.stripe.com,PROXY
-  - DOMAIN-SUFFIX,o207216.ingest.sentry.io,PROXY
-  - DOMAIN-SUFFIX,o33249.ingest.sentry.io,PROXY
-  - DOMAIN-SUFFIX,rum.browser-intake-datadoghq.com,PROXY
-  - DOMAIN-SUFFIX,humb.apple.com,PROXY
-  - DOMAIN-SUFFIX,x.ai,PROXY
-  - DOMAIN-SUFFIX,grok.com,PROXY
-  - DOMAIN-SUFFIX,grok.x.ai,PROXY
-  - DOMAIN-SUFFIX,api.x.ai,PROXY
-  - DOMAIN-SUFFIX,x.com,PROXY
-  - DOMAIN-SUFFIX,twitter.com,PROXY
-  - DOMAIN-SUFFIX,twimg.com,PROXY
-  - DOMAIN-SUFFIX,t.co,PROXY
-  - DOMAIN-SUFFIX,pscp.tv,PROXY
-  - DOMAIN-SUFFIX,cursor.com,PROXY
-  - DOMAIN-SUFFIX,cursor.sh,PROXY
-  - DOMAIN-SUFFIX,cursor-cdn.com,PROXY
-  - DOMAIN-SUFFIX,cursorapi.com,PROXY
-  - DOMAIN-SUFFIX,anysphere.inc,PROXY
-  - DOMAIN-SUFFIX,github.com,PROXY
-  - DOMAIN-SUFFIX,githubusercontent.com,PROXY
-  - DOMAIN-SUFFIX,githubassets.com,PROXY
-  - DOMAIN-SUFFIX,github.io,PROXY
-  - DOMAIN-SUFFIX,ghcr.io,PROXY
-  - DOMAIN-SUFFIX,openrouter.ai,PROXY
+  # --- 微软下载直连 (Windows 更新 / Office 安装包, 账号类仍走内置微软服务组 -> VPS) ---
+  - DOMAIN-SUFFIX,windowsupdate.com,DIRECT
+  - DOMAIN-SUFFIX,update.microsoft.com,DIRECT
+  - DOMAIN-SUFFIX,download.microsoft.com,DIRECT
+  - DOMAIN-SUFFIX,dl.delivery.mp.microsoft.com,DIRECT
+  - DOMAIN-SUFFIX,officecdn.microsoft.com,DIRECT
+  - DOMAIN-SUFFIX,officecdn.microsoft.com.edgesuite.net,DIRECT
+  # --- Epic 游戏下载 CDN 直连 (商店 epicgames.com 仍走内置游戏平台组 -> VPS) ---
+  - DOMAIN-SUFFIX,download.epicgames.com,DIRECT
+  - DOMAIN-SUFFIX,download2.epicgames.com,DIRECT
+  - DOMAIN-SUFFIX,download3.epicgames.com,DIRECT
+  - DOMAIN-SUFFIX,download4.epicgames.com,DIRECT
+  - DOMAIN-SUFFIX,fastly-download.epicgames.com,DIRECT
+  - DOMAIN-SUFFIX,epicgames-download1.akamaized.net,DIRECT
+  - DOMAIN-SUFFIX,cloudflare.epicgamescdn.com,DIRECT
+  # --- 代理例外 (走 PROXY 前置节点, 不经 VPS) ---
+  - DOMAIN-SUFFIX,steampowered.com,PROXY
+  - DOMAIN-SUFFIX,steamcommunity.com,PROXY
+  - DOMAIN-SUFFIX,steamstatic.com,PROXY
   - DOMAIN-SUFFIX,douyiner.cn,PROXY
-  - DOMAIN-SUFFIX,ipinfo.io,PROXY
-  - DOMAIN-SUFFIX,ipwho.is,PROXY
+  # --- Tailscale / VPS / Steam 下载 IP 直连与国内兜底 ---
   - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
   - IP-CIDR,170.106.72.96/32,DIRECT,no-resolve
   - IP-CIDR,45.121.184.0/24,DIRECT,no-resolve

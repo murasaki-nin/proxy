@@ -1,9 +1,10 @@
-# 整合版规则 (WMSXWD) - 一个文件顶原来五个
-# 用法: 在客户端的远程规则 URL 里只留这一个, 把原来 google-rules / tencent-direct / steam-direct / zzz-direct 四个远程源都删掉, 否则会重复。
-# 顺序已在文件里排好, 不用再拖动排序: 直连域名在前, 代理域名在中, 最后 GEOIP,CN,DIRECT 兜底国内 IP 的 UDP 流量 (绝区零战斗流量就靠这条)。
-# 直连: 绝区零国服 (mihoyo.com / mhyurl.cn / hoyoverse.com 整段, 2026-11-25 新增: Sophon 下载分片和加载配置数据的 CDN 走 hoyoverse.com 其他子域名, 只留 fastcdn 不够, 曾卡在加载配置 74.97% / 校验 53%)、腾讯 (qq.com / tencent.com)、Steam 下载。
-# 代理: Google / OpenAI 等 67 条原样照搬 google-rules.yaml, 再加客户端里原有的 22 条 (X / Grok / Cursor / GitHub / OpenRouter / IP 查询), 一共 89 条代理。
-# 注意: 不要把 hoyolab.com 整段加进来; 全局模式下所有规则都不生效, 必须用智能模式/规则模式。另: TUN 开着会抓走 UDP / 直连 IP 流量, 玩绝区零 / 更新校验时建议关 TUN 或关代理直连。
+# 整合版规则 (WMSXWD / Clash 通用) - 一个文件顶原来所有分散规则
+# 用法: 在客户端的远程规则 URL 里只留这一个, 不再手工零散添加单条规则, 避免重复与遗漏。
+# 顺序已在文件里排好, 不用再拖动排序: 直连域名/IP 在前, 代理域名在中, 最后 GEOIP,CN,DIRECT 兜底国内 IP 的 UDP 流量 (绝区零战斗流量就靠这条)。
+# 2026-12-04 更新: 合并旧版 wmsxwd 手填规则 (bilibili / wisdomsparkz.top / douyiner.cn / VPS-hermes 直连)、微信图片 CDN (qpic.cn / qlogo.cn / wechat.com / servicewechat.com)、Tailscale (ts.net / 100.64.0.0/10) 与 Clash Verge Merge.yaml 里的 Steam 下载直连规则。
+# 直连: 绝区零国服 (mihoyo.com / mhyurl.cn / hoyoverse.com 整段)、腾讯与微信图片 CDN、B站、自用域名、Tailscale/VPS、Steam 下载。
+# 代理: Google / OpenAI / X / Grok / Cursor / GitHub / OpenRouter / IP 查询 / douyiner.cn。
+# 注意: 不要把 hoyolab.com 整段加进来; 全局模式下所有规则都不生效, 必须用智能模式/规则模式。
 rules:
   - DOMAIN-SUFFIX,mihoyo.com,DIRECT
   - DOMAIN-SUFFIX,mhyurl.cn,DIRECT
@@ -12,9 +13,20 @@ rules:
   - DOMAIN-SUFFIX,qq.com,DIRECT
   - DOMAIN-SUFFIX,tencent.com,DIRECT
   - DOMAIN-SUFFIX,wxq.qq.com,DIRECT
+  - DOMAIN-SUFFIX,qpic.cn,DIRECT
+  - DOMAIN-SUFFIX,qlogo.cn,DIRECT
+  - DOMAIN-SUFFIX,wechat.com,DIRECT
+  - DOMAIN-SUFFIX,servicewechat.com,DIRECT
+  - DOMAIN-SUFFIX,bilibili.com,DIRECT
+  - DOMAIN-SUFFIX,wisdomsparkz.top,DIRECT
+  - DOMAIN-SUFFIX,ts.net,DIRECT
   - DOMAIN-SUFFIX,steamcontent.com,DIRECT
   - DOMAIN-SUFFIX,steambroadcast.akamaized.net,DIRECT
   - DOMAIN-SUFFIX,steamloopback.host,DIRECT
+  - DOMAIN-SUFFIX,fastly.steamstatic.com,DIRECT
+  - DOMAIN,steamcdn-a.akamaihd.net,DIRECT
+  - DOMAIN-SUFFIX,cm.steampowered.com,DIRECT
+  - DOMAIN-SUFFIX,steamserver.net,DIRECT
   - DOMAIN-SUFFIX,google.com,PROXY
   - DOMAIN-SUFFIX,googleapis.com,PROXY
   - DOMAIN-SUFFIX,googleusercontent.com,PROXY
@@ -102,7 +114,32 @@ rules:
   - DOMAIN-SUFFIX,github.io,PROXY
   - DOMAIN-SUFFIX,ghcr.io,PROXY
   - DOMAIN-SUFFIX,openrouter.ai,PROXY
+  - DOMAIN-SUFFIX,douyiner.cn,PROXY
   - DOMAIN-SUFFIX,ipinfo.io,PROXY
   - DOMAIN-SUFFIX,ipwho.is,PROXY
   - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+  - IP-CIDR,170.106.72.96/32,DIRECT,no-resolve
+  - IP-CIDR,45.121.184.0/24,DIRECT,no-resolve
+  - IP-CIDR,103.10.124.0/23,DIRECT,no-resolve
+  - IP-CIDR,103.28.54.0/24,DIRECT,no-resolve
+  - IP-CIDR,146.66.152.0/24,DIRECT,no-resolve
+  - IP-CIDR,146.66.155.0/24,DIRECT,no-resolve
+  - IP-CIDR,153.254.86.0/24,DIRECT,no-resolve
+  - IP-CIDR,155.133.224.0/22,DIRECT,no-resolve
+  - IP-CIDR,155.133.230.0/24,DIRECT,no-resolve
+  - IP-CIDR,155.133.232.0/23,DIRECT,no-resolve
+  - IP-CIDR,155.133.234.0/24,DIRECT,no-resolve
+  - IP-CIDR,155.133.236.0/22,DIRECT,no-resolve
+  - IP-CIDR,155.133.240.0/23,DIRECT,no-resolve
+  - IP-CIDR,155.133.244.0/23,DIRECT,no-resolve
+  - IP-CIDR,155.133.246.0/24,DIRECT,no-resolve
+  - IP-CIDR,155.133.248.0/21,DIRECT,no-resolve
+  - IP-CIDR,162.254.192.0/21,DIRECT,no-resolve
+  - IP-CIDR,185.25.182.0/23,DIRECT,no-resolve
+  - IP-CIDR,190.217.32.0/22,DIRECT,no-resolve
+  - IP-CIDR,192.69.96.0/22,DIRECT,no-resolve
+  - IP-CIDR,205.196.6.0/24,DIRECT,no-resolve
+  - IP-CIDR,208.64.200.0/22,DIRECT,no-resolve
+  - IP-CIDR,208.78.164.0/22,DIRECT,no-resolve
+  - IP-CIDR,205.185.194.0/24,DIRECT,no-resolve
   - GEOIP,CN,DIRECT

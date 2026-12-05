@@ -15,6 +15,9 @@ rules:
   - DOMAIN-SUFFIX,mhyurl.cn,DIRECT
   - DOMAIN,fastcdn.hoyoverse.com,DIRECT
   - DOMAIN-SUFFIX,hoyoverse.com,DIRECT
+  - DOMAIN-SUFFIX,mihoyocg.com,DIRECT
+  - DOMAIN-SUFFIX,miyoushe.com,DIRECT
+  - DOMAIN-SUFFIX,zenlesszonezero.com,DIRECT
   - DOMAIN-SUFFIX,qq.com,DIRECT
   - DOMAIN-SUFFIX,tencent.com,DIRECT
   - DOMAIN-SUFFIX,wxq.qq.com,DIRECT

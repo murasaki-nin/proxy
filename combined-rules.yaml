@@ -11,6 +11,8 @@
 # 2026-12-06 更新:
 #   - 新增 Hugging Face 直连 2 条 (huggingface.co / hf.co, 覆盖 CDN 子域名): 36GB 模型文件走家里宽带直连下载,
 #     不经过订阅节点 (VPS 链本身经订阅节点中转, 实测 28443 入站来源为美国06 172.233.134.157) 也不经过 VPS。
+#   - 2026-12-06 修正: huggingface.co 主站直连 TLS 握手被阻断 (curl 35), 删掉该条、主站走链; 只留 hf.co 后缀 DIRECT,
+#     模型文件实际走 us.aws.cdn.hf.co 直连, 实测约 200Mbps (走链只有约 25Mbps)。
 # 注意: 不要把 hoyolab.com 整段加进来; 全局模式下所有规则都不生效, 必须用智能模式/规则模式。
 rules:
   # --- 国内与自用直连 ---
@@ -60,8 +62,7 @@ rules:
   - DOMAIN-SUFFIX,fastly-download.epicgames.com,DIRECT
   - DOMAIN-SUFFIX,epicgames-download1.akamaized.net,DIRECT
   - DOMAIN-SUFFIX,cloudflare.epicgamescdn.com,DIRECT
-  # --- Hugging Face 模型下载直连 (2026-12-06: Qwen4-35B 模型文件 36GB 直连下载, 不走订阅节点也不走 VPS 链; 覆盖主站、短域名 hf.co 及 CDN 子域名如 us.aws.cdn.hf.co) ---
-  - DOMAIN-SUFFIX,huggingface.co,DIRECT
+  # --- Hugging Face CDN 直连 (2026-12-06: 模型文件走 us.aws.cdn.hf.co 直连下载, 实测约 200Mbps; 注意 huggingface.co 主站不要加 DIRECT, 其 TLS 直连会被阻断 (curl 35), 须走链; 只有 hf.co 后缀 (含 CDN 子域名) 走直连) ---
   - DOMAIN-SUFFIX,hf.co,DIRECT
   # --- 代理例外 (走 PROXY 前置节点, 不经 VPS) ---
   - DOMAIN-SUFFIX,steampowered.com,PROXY
